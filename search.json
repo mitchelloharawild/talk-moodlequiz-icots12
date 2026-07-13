@@ -1,0 +1,128 @@
+[
+  {
+    "objectID": "index.html#section",
+    "href": "index.html#section",
+    "title": "",
+    "section": "",
+    "text": "Creating scalable\nstatistics quizzes with\nmoodlequiz and\nR Markdown\n\n\n13th July 2026 @ ICOTS 12 (Brisbane, Australia)\n\nMitchell O’Hara-Wild\n\n\n\n\n\n\n\nUseful links\n\n\n social.mitchelloharawild.com\n slides.mitchelloharawild.com/icots12\n mitchelloharawild/talk-moodlequiz-icots12"
+  },
+  {
+    "objectID": "index.html#section-1",
+    "href": "index.html#section-1",
+    "title": "",
+    "section": "",
+    "text": "Quizzes in forecasting classes\n\nWe use quizzes in two ways:\n\n\n\n\n🧠 Low-stakes weekly quizzes\n\n\nDesigned to encourage students to make and fix mistakes.\n🤖 less incentive to use AI tools\n⚡ instant automatic feedback\n🔁 unlimited attempts\n📈 a weekly read on student progress\n\n\n\n\n\n\n\n\n🏆 Online quiz-based exam\n\n\nRich, data-driven questions with embedded analysis results.\n🔘 Multiple choice for quick checks\n✏️ Free text for explanations\n📷 Photos for written math"
+  },
+  {
+    "objectID": "index.html#section-2",
+    "href": "index.html#section-2",
+    "title": "",
+    "section": "",
+    "text": "Quizzes for teaching statistics\n\n\n\n\n\n\nMore than an ordinary quiz\n\n\nA statistics quiz is not a simple trivia test.\nGood statistics questions incorporate:\n\n\n\ndatasets\ntables\nplots\n\n\n\ncode\nequations\nmodels\n\n\n\n\n\n\n\n\n\n\n\n\nRich content is cumbersome\n\n\nManually creating quizzes needs SO MUCH CLICKING.\nEspecially with all those figures!"
+  },
+  {
+    "objectID": "index.html#section-3",
+    "href": "index.html#section-3",
+    "title": "",
+    "section": "",
+    "text": "Creating quizzes in Moodle"
+  },
+  {
+    "objectID": "index.html#section-4",
+    "href": "index.html#section-4",
+    "title": "",
+    "section": "",
+    "text": "Embedded answers (cloze)\nThe ‘fill in the blanks’ stats quizzes are great.\nUnfortunately, they’re complicated to create!\nThe capital of France is\n{1:SHORTANSWER:%100%Paris#Correct!~%50%Marseille#Close~*#Wrong}.\n\n23 + 0.8 = {2:NUMERICAL:=23.8:0.1#Correct~%50%23.8:2#Half credit}\n\n\n\n\n\n🤯 The cloze question strings\n\n\n\n\n\n{} delimiters\n%50% partial credit\n# feedback\n\n\n\n~ alternatives\n* catch-all wrong\n\nhttps://docs.moodle.org/502/en/Embedded_Answers_(Cloze)_question_type\n\n\n\n\n\n\n\n\n\n\n\n\n\nTools already exist to avoid the syntax\n\n\n\nCloze Editor (graphical, TinyMCE)\nExcel Cloze/GIFT generator\nHot Potatoes"
+  },
+  {
+    "objectID": "index.html#section-5",
+    "href": "index.html#section-5",
+    "title": "",
+    "section": "",
+    "text": "The Moodle XML format\n&lt;quiz&gt;\n  &lt;question type=\"truefalse\"&gt;\n    &lt;name&gt;&lt;text&gt;Sample Question&lt;/text&gt;&lt;/name&gt;\n    &lt;questiontext format=\"html\"&gt;\n      &lt;text&gt;Is this statement true?&lt;/text&gt;\n    &lt;/questiontext&gt;\n    &lt;answer fraction=\"100\"&gt;&lt;text&gt;true&lt;/text&gt;&lt;/answer&gt;\n    &lt;answer fraction=\"0\"&gt;&lt;text&gt;false&lt;/text&gt;&lt;/answer&gt;\n  &lt;/question&gt;\n&lt;/quiz&gt;\n\n\n\n📥 Import & export\n\n\nMoodle XML enables backing up and restoring question banks.\n\n\n\n\n\n\n\n\n\n\nExternal quiz question\n\n\nIt also allows third-party quiz making tools:\n\nR/exams: generate quizzes from code\ngetmarked: Google Forms to Moodle quiz"
+  },
+  {
+    "objectID": "index.html#section-6",
+    "href": "index.html#section-6",
+    "title": "",
+    "section": "",
+    "text": "Literate programming\n\n\n\n✏️ Literate programming\n\n\nProse and code together, in one document.\n\nprose, usually written in markdown\ncode, in any programming language:\nR, Python, Julia, MATLAB, …\n\nOutputs results in many formats (HTML, PDF, Word, …)\n\n\n\n\n\n\n\n📦 Many literate programming systems\n\n\n\nQuarto\nR Markdown\nSweave\nJupyter notebooks"
+  },
+  {
+    "objectID": "index.html#section-7",
+    "href": "index.html#section-7",
+    "title": "",
+    "section": "",
+    "text": "A markdown primer\n# A heading\n\nText with **bold**, *italic*, and a [link](https://example.com).\n\nLeast squares estimates $\\hat\\beta = (X^\\top X)^{-1} X^\\top y$.\n\n* a bullet list\n* a second item\n\n\n\nA heading\n\nText with bold, italic, and a link.\nLeast squares estimates \\(\\hat\\beta = (X^\\top X)^{-1} X^\\top y\\).\n\na bullet list\na second item"
+  },
+  {
+    "objectID": "index.html#section-8",
+    "href": "index.html#section-8",
+    "title": "",
+    "section": "",
+    "text": "Embedding code in R Markdown\n\n\n\n\n\n\nCode chunks\n\n\nA block showing code & output.\n```{r}\nlibrary(ggplot2)\nggplot(penguins, aes(flipper_len, body_mass, colour = species)) +\n  geom_point()\n```\nNicely embeds figures, tables, and other results.\n\n\n\n\n\n\n\n\n\nInline code\n\n\nResults shown within sentences.\n`r mean(penguins$body_mass, na.rm = TRUE)`\n\n\n\n\n\n\n\n\n\n\nStatistics Education ❤️ Literate Programming\n\n\nStats quizzes feature lots of results - it’s a great match!"
+  },
+  {
+    "objectID": "index.html#section-9",
+    "href": "index.html#section-9",
+    "title": "",
+    "section": "",
+    "text": "Putting it together\nA whole document - markdown prose, a code chunk, and inline code:\n# Penguin sizes\n\nLarger penguins tend to have *longer* flippers:\n\n```{r}\nlibrary(ggplot2)\nggplot(penguins, aes(flipper_len, body_mass, colour = species)) +\n  geom_point()\n```\n\nThe average penguin weighs `r mean(penguins$body_mass, na.rm = TRUE)` g."
+  },
+  {
+    "objectID": "index.html#section-10",
+    "href": "index.html#section-10",
+    "title": "",
+    "section": "",
+    "text": "Putting it together\nThe same document renders to:\n\n\nPenguin sizes\n\nLarger penguins tend to have longer flippers:\n\n\n\n\n\n\n\n\n\nThe average penguin weighs 4202 g."
+  },
+  {
+    "objectID": "index.html#section-11",
+    "href": "index.html#section-11",
+    "title": "",
+    "section": "",
+    "text": "Introducing moodlequiz\n\n\n\n⚙️ R Markdown → Moodle Quiz\n\n\n\nWrite R Markdown\nRender to Moodle XML\nImport into Moodle question bank\nAdd questions to quiz\n\n\n\n\n\n\n\n\n🎓 Complete quizzes in one document\n\n\n🙋 Several questions in a single file\n🗃️ Common dataset across questions\n🖼️ Embedded code, figures, tables, and other results\n(and far less clicking)"
+  },
+  {
+    "objectID": "index.html#section-12",
+    "href": "index.html#section-12",
+    "title": "",
+    "section": "",
+    "text": "Quiz questions\nEach ## heading is a question.\nSet the question type with {type=...}.\n# Basics\n\n## Overview {type=description}\n...\n## Plotting weight {type=cloze}\n...\n## Telling the story {type=essay}\n...\n\n\n\n\n🎨 Question types\n\n\n\ndescription - unmarked text (the default)\ncloze - embedded answers (the default with cloze())\nessay - free text long format response\n… and more! See the Moodle XML docs."
+  },
+  {
+    "objectID": "index.html#section-13",
+    "href": "index.html#section-13",
+    "title": "",
+    "section": "",
+    "text": "Embedded (Cloze) answers\nInline cloze*() functions create blanks.\n\n\n\nThe cloze_*() family\n\n\n\ncloze_numerical() - numbers, with tolerance\ncloze_shortanswer() - free text\ncloze_singlechoice() - pick one (dropdown / radio)\ncloze_multichoice() - pick many (checkboxes)\ncloze() - automatic question type from answer\n\n\n\n\n\nFor example,\n## Standard distributions\n\nThe parameters of a standard normal distribution are:\n\nN(`r cloze(0)`, `r cloze(1)`)."
+  },
+  {
+    "objectID": "index.html#section-14",
+    "href": "index.html#section-14",
+    "title": "",
+    "section": "",
+    "text": "Example quiz\n\n\ndemo.Rmd [87 lines]\n\n---\ntitle: Learning with penguins\noutput: \n  moodlequiz::moodlequiz:\n    replicates: 1\nmoodlequiz:\n  category: penguins\n---\n\n# Basics\n\n## Introduction\n\n```{r setup, include = FALSE}\nlibrary(moodlequiz)\nknitr::opts_chunk$set(echo = FALSE)\n```\n\n**Meet the penguins!**\n\n![The Palmer Archipelago penguins. Artwork by @allison_horst.](lter_penguins.png)\n\n&gt; The `palmerpenguins` data contains size measurements for three penguin species observed on three islands in the Palmer Archipelago, Antarctica.\n\n```{r data, echo = TRUE}\nlibrary(palmerpenguins)\npenguins\n```\n\n## Plotting weight\n\n**Which penguins are heaviest?**\n\nA summary of the penguins dataset is shown below.\n\n```{r}\nsummary(penguins)\n```\n\nThe average weight of a penguin is `r mean(penguins$body_mass_g, na.rm = TRUE)`, which is slightly more than the median weight of `r median(penguins$body_mass_g, na.rm = TRUE)`.\n\nComplete the code to produce the graphic shown in figure \\@ref(fig:boxplot).\n\n```{r boxplot, fig.cap=\"Boxplots of penguin weight by species\"}\nlibrary(ggplot2)\npenguins |&gt; \n  ggplot(aes(x = body_mass_g, y = species, fill = species)) +\n  geom_boxplot() +\n  scale_fill_manual(values = c(\"darkorange\",\"darkorchid\",\"cyan4\")) + \n  theme_minimal()\n```\n\nModify the code to investigate differences in `species` weight by `sex` that produces figure \\@ref(fig:boxplot-sex).\n\n```r\nlibrary(ggplot2)\npenguins |&gt; \n  ggplot(aes(x = `r cloze(\"body_mass_g\", colnames(penguins))`, y = `r cloze(\"sex\", colnames(penguins))`, fill = `r cloze(\"species\", colnames(penguins))`)) +\n  `r cloze(\"geom_boxplot\")`() +\n  scale_fill_manual(values = c(\"darkorange\",\"darkorchid\",\"cyan4\")) + \n  theme_minimal()\n```\n\n```{r boxplot-sex, fig.cap=\"Boxplots of penguin weight by species and sex\"}\npenguins |&gt; \n  ggplot(aes(x = body_mass_g, y = sex, fill = species)) +\n  geom_boxplot() +\n  scale_fill_manual(values = c(\"darkorange\",\"darkorchid\",\"cyan4\")) + \n  theme_minimal()\n```\n\nMale penguins `r cloze(\"tend to\", c(\"almost always\", \"tend to\"))` weigh `r cloze(\"more\", c(\"more\", \"less\"))` than female penguins. Within each species, male penguins `r cloze(\"almost always\", c(\"almost always\", \"tend to\"))` weigh `r cloze(\"more\", c(\"more\", \"less\"))` than female penguins.\n\n## Telling the story {type=essay}\n\n**Tell the story**\n\nWrite a short paragraph about how a penguin's weight relates to their species and sex."
+  },
+  {
+    "objectID": "index.html#section-15",
+    "href": "index.html#section-15",
+    "title": "",
+    "section": "",
+    "text": "Reusable & Randomised\n\n\n\n♻️ Reusable quizzes updated often\n\n\nEasily update quizzes with new data and content.\n\n\n\n\n\n\n\n🎲 Random quizzes for each student\n\n\nRandom sampling with replicates gives random quizzes.\noutput:\n  moodlequiz::moodlequiz:\n    replicates: 20"
+  },
+  {
+    "objectID": "index.html#section-16",
+    "href": "index.html#section-16",
+    "title": "",
+    "section": "",
+    "text": "Summary\n\n\n\n\n\n🧑‍🏫 For educators\n\n\n\nfaster development\nricher stats content\nreuse & randomisation\n\n\n\n\n\n\n\n\n🎓 For students\n\n\n\nimmediate feedback\nmore varied practice\nimproved understanding\n\n\n\n\n\n\n\nWeekly quizzes were used very effectively to consolidate learning.\n— 2025 student evaluation feedback"
+  },
+  {
+    "objectID": "index.html#thanks-for-your-time",
+    "href": "index.html#thanks-for-your-time",
+    "title": "",
+    "section": "Thanks for your time!",
+    "text": "Thanks for your time!\n\n\n\n\n\n\n\n\nFinal remarks\n\n\n\nIf you use literate programming for communicating statistics, use it for teaching statistics too!\nSet low-pressure quizzes to track student performance, disincentivise AI, and give feedback at scale.\nTry it out: install the moodlequiz from CRAN with install.packages(\"moodlequiz\")\nLLMs can also generate the quizzes for you!\n\n\n\n\n\n\n\n\n\n\n\nUseful links\n\n\n social.mitchelloharawild.com\n slides.mitchelloharawild.com/icots12\n mitchelloharawild/talk-moodlequiz-icots12"
+  }
+]
