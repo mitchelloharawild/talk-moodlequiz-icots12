@@ -1,0 +1,173 @@
+---
+title: Creating Scalable Statistics Quizzes With moodlequiz and R Markdown
+format:
+  quarto-icots-docx: default
+author:
+  - name: Emi Tanaka
+    orcid: 0000-0002-1455-259X
+    affiliations:
+      - name: Australian National University, Australia
+  - name: Thomas Fung
+    orcid: 0000-0003-2601-0728
+    affiliations:
+      - name: Macquarie University, Australia
+  - name: Iris Jiang
+    orcid: 0000-0003-3708-9574
+    affiliations:
+      - name: Macquarie University, Australia
+  - name: Mitchell O'Hara-Wild
+    email: mitch.ohara-wild@monash.edu
+    orcid: 0000-0001-6729-7695
+    affiliations:
+      - name: Monash University, Australia
+abstract: >
+  E-learning quizzes with automated grading and feedback allow educators to assess students' abilities at scale with personalized questions. This is particularly useful in statistics education, where diverse datasets can be incorporated into randomized questions for assessments. For students, the instant feedback cycle helps to identify misconceptions early and reinforce sound statistical reasoning. However, creating quizzes that incorporate datasets, model outputs, and data visualisations can be cumbersome due to the Learning Management System (LMS) interface. In this paper, we introduce the moodlequiz R package, which extends R Markdown to simplify quiz creation using literate programming for one of the most popular open-source LMS platforms, Moodle. We demonstrate its effectiveness in crafting quizzes with instant feedback, improving workflows for educators to develop scalable assessments that integrate data and processed data outputs.
+date: last-modified
+bibliography: references.yaml
+---
+
+## Introduction {#sec-intro}
+
+Assessments are often an integral part of education to measure students' ability in achieving learning outcomes and to motivate learning @millarImprovingScienceEducation2013. A form of assessment that has been gaining traction is automatically marked quizzes [@alruwaisAdvantagesChallengesUsing2018; @pearsonAutomatedMarkingLonger2023]. In these quizzes, students either select one or more options for a multiple-choice question or input a numerical answer. The input is then computationally compared with the correct answer and marked according to a pre-specified scoring scheme. In a statistical context, these quizzes can assess understanding of statistical concepts by integrating data, which students then apply a (prescribed) statistical method to extract a specific numerical component and its interpretation, e.g. extracting the p-value of a two-sample t-test to compare the means of two samples and correctly interpreting it. These quizzes, usually deployed within a learning management system (LMS) like Moodle, allows educators to create assessments that are automatically marked upon submission, giving immediate and consistent feedback for learners while being scalable to a larger number of students [@jordanEassessmentPresentFuture2013]. However, a bottleneck for creating statistical quizzes is the careful coordination required to ensure the validity of numerical answers when incorporating diverse datasets.  
+
+Analytical outputs, which can include statistical summaries and model parameter estimates, present data in its processed form. The inclusion of analytical outputs in any writing requires careful coordination to ensure the integrity and accuracy of the outputs. Literate programming practices [@knuthLiterateProgramming1984], such as R Markdown [@xieMarkdownDefinitiveGuide2018; @xieMarkdownCookbook2020], have become a popular form of computationally reproducible writing system especially when programming with data [@keryStoryNotebookExploratory2018]. By embedding text and code into a single document, there is a close association between the writing and analytical outputs. Literate programming has proven to be advantageous in learning reproducible statistics [@baumerMarkdownIntegratingReproducible2014; @cetinkaya-rundelInfrastructureToolsTeaching2018], and is used by educators to create textbooks and teaching resources [@wickhamDataScienceImport2017; @xieBookdownAuthoringBooks2016]. Yet literate programming software has not previously been developed for creating assessments such as statistical quizzes. 
+
+This paper is arranged as follows. We start with the Background to briefly introduce the quiz formats, the exams R package, and the Moodle XML quiz format. We then introduce the moodlequiz R package [@ohara-wildMoodlequizMarkdownFormat2025] as an alternative approach to the exams R package and then conclude the paper.
+
+## Background {#sec-background}
+
+### Question types
+
+Automatically marked quizzes generally have a set format to enter the student’s answer: 
+
+*   multiple choices with one or more correct answer(s),      
+*   a free text entry, or  
+*   a free numerical entry.  
+    
+The evaluation of these answers depends on the type of question: for a multiple-choice quiz question, the system assigns marks for correct and/or incorrect answers, while for numerical entries, the system can allow for either an exact match to the stored answer or allow for a certain tolerance for the distance to the correct answer.   
+
+### Moodle LMS
+
+Moodle LMS [@dougiamasMoodleUsingLearning2003] quizzes can be imported and exported with a special XML format (a text-based format for structured data commonly used in web technology). The Moodle XML format offers special tags to cover the quiz formats listed in Section "Question types". In addition, it has a special quiz format called "cloze" that creates embedded answers within text. More information on how Moodle uses XML can be found in their documentation: <https://docs.moodle.org/501/en/Moodle_XML_format>.
+
+### Exams R Package
+
+The exams package [@grunAutomaticGenerationExams2009] for R [@rcore2025] has been extensively developed to make quizzes and exams for an impressive number of learning management systems, including Moodle. The exams package makes use of R Markdown with a special format for writing the quiz questions. More specifically, the document must be marked with special headers such as "Question" and "Meta-information" followed by several equal signs in a new line. The question should follow soon after the Question header. The body of the question varies with different question types, for example cloze questions use special marks like ##ANSWER1## and ##ANSWER2## to identify where the students can enter or select answers. Under the Meta-information header, metadata for the quiz are entered, including the type of question (e.g. num is numerical answer and schoice is single-choice) and the solution separated by | for each answer. When the answer is to be selected from a list, the choices of the list are listed under the header "Answerlist". In the example below, there are three inputs sought: first one is a numerical answer with the correct answer being 4201.754 (with a tolerance of 1), second one is a multiple choice from the options "more" or "less" as specified under the Answerlist with the correct answer being "more", and the third one is a numerical answer with the correct answer being 4050.
+
+
+````md
+Question 
+======== 
+
+The average weight of a penguin is ##ANSWER1##, which is slightly ##ANSWER2## than the median weight of ##ANSWER3##. 
+
+Answerlist 
+---------- 
+*  
+* more 
+* less 
+* 
+ 
+Meta-information 
+================ 
+exname: Learning with penguins 
+extype: cloze 
+exclozetype: num|schoice|num 
+exsolution: 4201.754|10|4050 
+extol: 1 
+````
+
+The numerical answers in the above example can be replaced with inline R code, e.g. `` `r median(penguins$body_mass_g, na.rm = TRUE)` `` can replace 4050 above. The solution of the single-choice question must be written by specifying a series of 0s and 1s for the length of the options where 1 means it is a correct option, and 0 is an incorrect option. The Answerlist must include these options in the correct position, e.g. for above, the first option under Answerlist is empty as the solution is a numerical answer, then the next two options are for the single-choice question (the length determined by "10" in the exsolution), and the last option is empty again since it corresponds to a numerical answer again.
+
+The exams R package allows quizzes to be exported in a variety of formats, with the `exams2moodle()` function transforming R Markdown document above into the required XML format for Moodle. Each document contains a single quiz question, and the function can combine several question documents into a single Moodle XML quiz.
+
+## moodlequiz R package {#sec-moodlequiz}
+
+### Installation 
+
+The moodlequiz R package is available on the Comprehensive R Archive Network (CRAN, <https://cran.r-project.org/>) and can be installed with:
+
+```r
+install.packages("moodlequiz")
+```
+ 
+### An example R Markdown document 
+
+An R Markdown document consists of a YAML (a widely used human-readable format for specifying configuration data) where document metadata (marked by the start and end of three dashes) is specified using a series of key-value pairs. For example, the YAML below specifies the title of the document, output format using our R package with optional specification of the number of quiz replicates, and other metadata for the Moodle quiz.
+
+````yaml
+--- 
+title: Learning with penguins 
+output:  
+  moodlequiz::moodlequiz: 
+    replicates: 1 
+moodlequiz: 
+  category: penguins 
+--- 
+````
+
+The document is then followed by the content of the quiz, written in markdown syntax with each question contained within each second-level header (lines starting with two hashes). The markdown syntax allows question text to be stylised (e.g. with \*\*bold\*\* text) as shown below. 
+
+````md
+## Plotting weight
+
+**Which penguins are heaviest?**
+
+A summary of the penguins dataset is shown below. 
+````
+
+An R Markdown document extends markdown with code chunks that embed results into a document as shown below. The specially marked text starts with three backticks followed by curly brackets that specify the computational engine (R in this case) and any options. The end of the code chunk is marked by three backticks. In between, R code is entered and evaluated by default. While R and the moodlequiz package are needed to create quiz questions, the quiz questions can feature code and results from other programming languages (including Python and Julia). In the example below, there are two R code chunks: one for the set-up which loads the moodlequiz package and ensures all codes are hidden, and the other for the summary of the `penguins` data (as seen in @fig-cloze later)
+
+````{markdown}
+```{r, include = FALSE}
+library(moodlequiz)
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+```{r}
+library(palmerpenguins)
+summary(penguins)
+```
+````
+
+An R Markdown document can also evaluate inline R code by enclosing it with "\`r" (a single backtick followed by the letter r) and ending with a single backtick. We use this feature to evaluate the function `cloze()` from the moodlequiz package to embed cloze style questions in Moodle quizzes. The argument to this function is the correct answer, which can be provided from computationally generated results. When the argument to this function is numerical, then the corresponding position in the inline text is marked to enter a numerical answer, with the correct answer as the input of the function. When the first argument is a string and the second argument contains a vector of strings, then this is marked as a multiple-choice question where the first argument is the correct answer, and the second argument is the options. This is a stark contrast to the document content using the exams R package in Section "Exams R Package". The moodlequiz package approach is true to the literate programming approach, where the inline code matches where the answers will be inserted. Unlike the exams package, there is no positional dependence of Answerlist, nor is there reliance on the correct order of entry for exsolution meta data.
+
+````{markdown}
+The average weight of a penguin is `r cloze(mean(penguins$body_mass_g, na.rm = TRUE), tolerance = 1)`, which is slightly `r cloze("more", c("more", "less"))` than the median weight of `r cloze(median(penguins$body_mass_g, na.rm = TRUE), tolerance = 1)`.
+````
+
+The R Markdown document can also include figures with references to them in text in the usual manner in R Markdown documents. Below also shows how the document can include a question that includes code (note there are no curly brackets after three backticks) with elements of the code marked with multiple choice entries, i.e. the `cloze()` functions.
+
+````{markdown}
+Complete the code to produce the graphic shown in figure \@ref(fig:boxplot).
+
+```r
+library(ggplot2)
+penguins |> 
+  ggplot(aes(x = `r cloze("body_mass_g", colnames(penguins))`, y = `r cloze("species", colnames(penguins))`, fill = `r cloze("species", colnames(penguins))`)) +
+  `r cloze("geom_boxplot")`() +
+  scale_fill_manual(values = c("darkorange","darkorchid","cyan4")) + 
+  theme_minimal()
+```
+
+```{r boxplot, fig.cap="Boxplots of penguin weight by species"}
+library(ggplot2)
+penguins |> 
+  ggplot(aes(x = body_mass_g, y = species, fill = species)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("darkorange","darkorchid","cyan4")) + 
+  theme_minimal()
+```
+````
+
+The moodlequiz R Markdown format can be rendered with `rmarkdown::render()` to produce an XML file suitable for importing into a Moodle question bank. This XML file contains all quiz questions (including replications and categories), with all resources (such as figures) embedded in the appropriate question.
+
+@fig-cloze shows the Moodle quiz from the XML file rendered by the above R Markdown document. We can see that all the code outputs (numerical summary and plot) are in the quiz. The grey boxes show where students can enter or select answers. The reference to figure 1 in text is hyperlinked to the figure 1 caption like a typical R Markdown document. 
+
+
+![The above figure shows the Moodle quiz from the XML file rendered by the R Markdown document. All numerical outputs, graphical output and marked boxes for student input align with the content in the R Markdown document in Section "An example R Markdown document".](figures/quiz-cloze.png){#fig-cloze height=6.12in fig-align="center"}
+
+
+## Conclusion {#sec-conclusion}
+
+We presented the moodlequiz R package which contains functions that mark entries in documents where users may enter input. Combining this with the familiar R Markdown system, users can use moodlequiz to flexibly construct quizzes that embed multichoice questions and answers, numerical inputs, and free numerical or text entries. While the exams package offers similar functionalities, the document specification and user functions are markedly different to the moodlequiz R package. The moodlequiz R package is true to a literate programming approach, where quiz questions and answers are closely integrated together within a single R Markdown document. This approach does not require educators to provide quiz answers in separate locations from the questions, and is more amenable to programmatically generated solutions. Arguably, this is more ergonomic for users [@tanakaExaminingInterfaceDesign2025], and we expect this workflow to aid educators in developing scalable assessments that integrate data and processed data outputs.
