@@ -11,9 +11,9 @@ format: gfm
 
 Slides and notes for a presentation about moodlequiz at ICOTS 12 in Brisbane, Australia (13th July 2026).
 
-<!-- A recording of this presentation is available on YouTube here: <https://youtu.be/> -->
+A recording of this presentation is available on YouTube here: <https://youtu.be/MjKm0pW9uSU>
 
-<!-- [![](preview.png)](https://www.youtube.com/watch?v=) -->
+[![](preview.png)](https://www.youtube.com/watch?v=MjKm0pW9uSU)
 
 #### Abstract
 
