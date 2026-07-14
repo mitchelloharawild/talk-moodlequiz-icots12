@@ -28,11 +28,14 @@ editor_options:
 ::: {.column width="60%"}
 
 ::: {.title data-id="title"}
-Creating scalable statistics quizzes with moodlequiz and R Markdown
+Creating scalable  
+statistics quizzes with  
+moodlequiz and  
+R Markdown
 :::
 
 ::: {.dateplace}
-13th July 2026 @ Brisbane, Australia
+13th July 2026 @ ICOTS 12 (Brisbane, Australia)
 :::
 
 ##### Mitchell O'Hara-Wild
@@ -69,22 +72,27 @@ We use quizzes in two ways:
 
 :::{.fragment .fade-up}
 :::{.callout-tip icon=false}
-## :repeat: Low-stakes weekly quizzes
+## 🧠 Low-stakes weekly quizzes
 
-* instant automatic feedback
-* unlimited attempts
-* less incentive to lean on AI tools
-* a weekly read on student progress
+Designed to encourage students to make and fix mistakes.  
+
+:robot: less incentive to use AI tools  
+:zap: instant automatic feedback  
+:repeat: unlimited attempts  
+:chart_with_upwards_trend: a weekly read on student progress
 :::
 :::
 
 :::{.fragment .fade-up}
 :::{.callout-important icon=false}
-## :trophy: High-value exam
+## :trophy: Online quiz-based exam
 
-Rich, data-driven questions with embedded statistics.
+Rich, data-driven questions with embedded analysis results.
 
-The same authoring workflow scales up to summative assessment.
+:radio_button: Multiple choice for quick checks  
+:pencil2: Free text for explanations  
+:camera: Photos for written math
+
 :::
 :::
 
@@ -92,7 +100,7 @@ The same authoring workflow scales up to summative assessment.
 :::
 
 <!-- TODO: add 2–3 real screenshots (one weekly quiz question, one exam-style question) -->
-<!-- ![](backgrounds/sander-weeteling-KABfjuSOx74-unsplash.jpg){.image-left} -->
+![](backgrounds/sander-weeteling-KABfjuSOx74-unsplash.jpg){.image-left}
 
 ## {}
 
@@ -125,10 +133,12 @@ Good statistics questions incorporate:
 :::{.callout-caution}
 ## Rich content is cumbersome
 
-Manually creating quizzes needs SO MUCH CLICKING.
+Manually creating quizzes needs [SO]{.fragment} [MUCH]{.fragment} [CLICKING.]{.fragment}
+
+[Especially with all those figures!]{.fragment}
 
 <!-- Insert WYSIWYG editor screenshot -->
-![](resources/wysiwyg.png)
+<!-- ![](resources/wysiwyg.png) -->
 :::
 :::
 
@@ -144,32 +154,14 @@ Manually creating quizzes needs SO MUCH CLICKING.
 
 ### Creating quizzes in Moodle
 
-:::{.fragment .fade-out fragment-index=1}
-![Creating a question in Moodle](resources/moodle-question.png){width="85%"}
-:::
-
-:::{.fragment .fade-up fragment-index=1}
-Moodle's native building blocks:
-
-* multiple choice
-* free text
-* free numerical
-:::
-
-:::{.fragment .fade-up fragment-index=2}
-:::{.callout-note}
-## Cloze
-
-Combines those basic types inline within running text - powerful, but that's what makes it fiddly to hand-author.
-:::
-:::
+![](resources/moodle-question.png){.center}
 
 :::
 :::
 
-<!-- ![](backgrounds/alan-aprilio-E0FAIOVw6sM-unsplash.jpg){.image-right} -->
+![](backgrounds/alan-aprilio-E0FAIOVw6sM-unsplash.jpg){.image-right}
 
-## {}
+## {.fragment-remove}
 
 ::: columns
 ::: {.column width="60%"}
@@ -187,7 +179,8 @@ The capital of France is
 23 + 0.8 = {2:NUMERICAL:=23.8:0.1#Correct~%50%23.8:2#Half credit}
 ```
 
-:::{.fragment .fade-up}
+:::{.fragment .fade-out fragment-index=2}
+:::{.fragment .fade-up fragment-index=1}
 :::{.callout-caution icon=false}
 ## :exploding_head: The cloze question strings
 
@@ -201,11 +194,14 @@ The capital of France is
 * `~` alternatives
 * `*` catch-all wrong
 :::
+
+<https://docs.moodle.org/502/en/Embedded_Answers_(Cloze)_question_type>
+:::
 :::
 :::
 :::
 
-:::{.fragment .fade-up}
+:::{.fragment .fade-up fragment-index=2}
 :::{.callout-note}
 ## Tools already exist to avoid the syntax
 
@@ -218,7 +214,7 @@ The capital of France is
 :::
 :::
 
-<!-- ![](backgrounds/alan-aprilio-E0FAIOVw6sM-unsplash.jpg){.image-right} -->
+![](backgrounds/alan-aprilio-E0FAIOVw6sM-unsplash.jpg){.image-right}
 
 ## {}
 
@@ -281,16 +277,18 @@ Prose and code together, in one document.
 * **code**, in any programming language:  
   R, Python, Julia, MATLAB, ...
 :::
+
+[Outputs results in many formats (HTML, PDF, Word, ...)]{.fragment}
 :::
 
 :::{.fragment .fade-up}
 :::{.callout-note icon=false}
-## :package: Many systems, many outputs
+## :package: Many literate programming systems
 
-Systems: Quarto, R Markdown, Sweave, Jupyter
-
-One document renders to *many* outputs:
-HTML, PDF, Word, slides, ...
+* Quarto
+* R Markdown
+* Sweave
+* Jupyter notebooks
 :::
 :::
 
@@ -370,7 +368,7 @@ Results shown within sentences.
 
 :::{.fragment .fade-up}
 :::{.callout-tip}
-## Statistics education :heart: literate programming
+## Statistics Education :heart: Literate Programming
 
 Stats quizzes feature lots of results - it's a great match!
 :::
@@ -455,18 +453,25 @@ The average penguin weighs `r round(mean(penguins$body_mass, na.rm = TRUE))` g.
 ### Introducing moodlequiz
 
 :::{.callout-tip icon=false}
-## :white_check_mark: R Markdown → a Moodle Quiz
+## ⚙️ R Markdown → Moodle Quiz
 
-Just another output format.
+1. Write R Markdown
+2. Render to Moodle XML
+3. Import into Moodle question bank
+4. Add questions to quiz
 
-Write the quiz as one R Markdown document - prose, code, figures - and render it straight into Moodle.
 :::
 
 :::{.fragment .fade-up}
-:::{.callout-note}
-## A different philosophy to R/exams
+:::{.callout-tip icon=false}
+## 🎓 Complete quizzes in one document
 
-Not "exams is hard" - `exams` has since made cloze authoring easier. moodlequiz keeps the whole quiz in one document, answers written in context.
+🙋 Several questions in a single file  
+🗃️ Common dataset across questions  
+🖼️ Embedded code, figures, tables, and other results
+
+(and far less clicking)
+
 :::
 :::
 
@@ -482,48 +487,40 @@ Not "exams is hard" - `exams` has since made cloze authoring easier. moodlequiz 
 :::
 ::: {.column width="60%"}
 
-### moodlequiz: how it works
+### Quiz questions
 
-:::{.callout-note}
-## The pipeline
+Each `##` heading is a question.  
+Set the question type with `{type=...}`.
 
-Write an `.Rmd` → `rmarkdown::render()` → Moodle XML → import into the question bank.
-:::
-
-``` {.markdown include="demo/completed.Rmd" filename="demo.Rmd [87 lines]"}
-```
-
-:::
-:::
-
-![](backgrounds/david-pisnoy-46juD4zY1XA-unsplash.jpg){.image-left}
-
-## {}
-
-::: columns
-::: {.column width="40%"}
-:::
-::: {.column width="60%"}
-
-### One document, many questions
-
-:::{.callout-note}
-## Each `##` heading is a question
-
-* every `##` starts a new question
-* by default it's a *cloze* question
-* `#` headings group questions into categories
-:::
-
-:::{.fragment .fade-up}
 ``` markdown
 # Basics
 
-## Introduction
-
-## Plotting weight
+## Overview {type=description}
+...
+## Plotting weight {type=cloze}
+...
+## Telling the story {type=essay}
+...
 ```
+
+:::{.fragment .fade-up}
+:::{.callout-note icon=false}
+## 🎨 Question types
+
+* `description` - unmarked text (the default)
+* `cloze` - embedded answers (the default with `cloze()`)
+* `essay` - free text long format response
+* ... and more! See the [Moodle XML docs](https://docs.moodle.org/405/en/Moodle_XML_format).
 :::
+:::
+
+<!-- :::{.fragment .fade-up}
+:::{.callout-tip icon=false}
+## :file_folder: Question groups
+
+Grouping questions into categories enables drawing random questions by group.
+:::
+::: -->
 
 :::
 :::
@@ -555,9 +552,9 @@ Inline `cloze*()` functions create blanks.
 For example, 
 
 ````markdown
-# Standard distributions
+## Standard distributions
 
-The mean and variance of a standard normal distribution is:
+The parameters of a standard normal distribution are:
 
 N(`r knitr::inline_expr('cloze(0)')`, `r knitr::inline_expr('cloze(1)')`).
 ````
@@ -574,52 +571,42 @@ N(`r knitr::inline_expr('cloze(0)')`, `r knitr::inline_expr('cloze(1)')`).
 ::: columns
 ::: {.column width="60%"}
 
-### Other question types
+### Example quiz
 
-All quiz question types are supported.
-
-Set the `type` in the question header.
-
-``` markdown
-## Telling the story {type=essay}
-
-Write a paragraph about penguin weight.
+``` {.markdown include="demo/demo.Rmd" filename="demo.Rmd [87 lines]"}
 ```
 
-:::{.fragment .fade-up}
-:::{.callout-tip}
-## Finding the question attributes
-
-The [Moodle XML schema](https://moodledev.io/docs/apis/core/dml/moodle-xml-schema) lists all the question attributes.
-
-I find it easier to export questions and inspect their XML.
 :::
 :::
 
-:::
-:::
-
-![](backgrounds/joanna-kosinska-RE-8WswW95o-unsplash.jpg){.image-right}
+![](backgrounds/tam-minton-0eYHcCrcFNM-unsplash.jpg){.image-right}
 
 ## {}
 
 ::: columns
 ::: {.column width="60%"}
 
-### Reusable & reproducible
+### Reusable \& Randomised
 
 :::{.callout-tip icon=false}
-## :recycle: Write once, re-run
+## :recycle: Reusable quizzes updated often
 
-Same quiz document:
-
-* new data
-* new cohort
-* new random seed
+Easily update quizzes with new data and content.
 :::
 
 :::{.fragment .fade-up}
-Authoring quizzes as code pays off over time - the Monash forecasting quizzes are reused across teaching periods.
+:::{.callout-tip icon=false}
+## :game_die: Random quizzes for each student
+
+Random sampling with replicates gives random quizzes.
+
+``` yaml
+output:
+  moodlequiz::moodlequiz:
+    replicates: 20
+```
+
+:::
 :::
 
 :::
@@ -630,72 +617,47 @@ Authoring quizzes as code pays off over time - the Monash forecasting quizzes ar
 ## {}
 
 ::: columns
-::: {.column width="60%"}
-
-### Randomisation
-
-Configure randomised variants in the YAML header:
-
-``` yaml
-output:
-  moodlequiz::moodlequiz:
-    replicates: 20
-moodlequiz:
-  category: penguins
-```
-
-:::{.fragment .fade-up}
-:::{.callout-tip}
-## Every student, a different draw
-
-Reduces the incentive to share answers.
-:::
-:::
-
-:::
-:::
-
-<!-- ![](rolling dice shuffled cards){.image-right} -->
-
-## {}
-
-::: columns
 ::: {.column width="40%"}
 :::
 ::: {.column width="60%"}
 
 ### Summary
 
+::: columns
+::: {.column width="48%"}
 :::{.callout-tip icon=false}
 ## :teacher: For educators
 
 * faster development
-* easier reuse & randomisation
-* fits statistical workflows
+* richer stats content
+* reuse & randomisation
 
-:::{.fragment}
-A usability study (Tanaka et al. 2025) found the authoring workflow more ergonomic.
 :::
 :::
-
-:::{.fragment .fade-up}
+::: {.column width="48%"}
 :::{.callout-tip icon=false}
 ## :mortar_board: For students
 
 * immediate feedback
-* varied practice
+* more varied practice
 * improved understanding
 
-> Weekly quizzes were used very effectively to consolidate learning.
->
-> - SETU student feedback
+:::
+:::
+:::
+
+:::{.fragment .fade-up}
+:::{.pull-quote}
+Weekly quizzes were used very effectively to consolidate learning.
+
+[— 2025 student evaluation feedback]{.quote-attr}
 :::
 :::
 
 :::
 :::
 
-<!-- ![](bridge connecting two sides / two paths converging){.image-left} -->
+![](backgrounds/ivan-aleksic-PDRFeeDniCk-unsplash.jpg){.image-left}
 
 ## Thanks for your time!
 
@@ -708,6 +670,7 @@ A usability study (Tanaka et al. 2025) found the authoring workflow more ergonom
 * If you use literate programming for communicating statistics, use it for teaching statistics too!
 * Set low-pressure quizzes to track student performance, disincentivise AI, and give feedback at scale.
 * Try it out: install the moodlequiz from CRAN with `install.packages("moodlequiz")`
+* LLMs can also generate the quizzes for you!
 :::
 
 ::: {.callout-link}

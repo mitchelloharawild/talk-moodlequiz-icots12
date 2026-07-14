@@ -192,3 +192,35 @@ span.term {
 .preview > :last-child {
   margin-bottom: 0;
 }
+
+.pull-quote {
+  position: relative;
+  margin: 0.6em 0.4em;
+  padding: 0.1em 0.6em 0.1em 1.4em;
+  font-style: italic;
+  font-size: 1em;
+  line-height: 1.35;
+  color: #333;
+}
+.pull-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.05em;
+  top: -0.2em;
+  font-size: 3em;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: #4582ec;
+  opacity: 0.45;
+}
+.pull-quote > :first-child {
+  margin-top: 0;
+}
+.pull-quote .quote-attr {
+  display: block;
+  margin-top: 0.5em;
+  font-style: normal;
+  font-size: 0.65em;
+  text-align: right;
+  color: #888;
+}
