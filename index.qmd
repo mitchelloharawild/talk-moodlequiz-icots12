@@ -14,6 +14,14 @@ callout-appearance: simple
 bibliography: citations.bib
 editor_options:
   chunk_output_type: console
+pagetitle: "Creating scalable statistics quizzes with moodlequiz and R Markdown"
+date: 2026-07-13
+author: "Mitchell O'Hara-Wild"
+citation:
+  event-title: "ICOTS 12"
+  event-place: "Brisbane, Australia"
+slides-hub:
+  slug: icots12
 ---
 
 ```{r}
