@@ -20,6 +20,7 @@ author: "Mitchell O'Hara-Wild"
 citation:
   event-title: "ICOTS 12"
   event-place: "Brisbane, Australia"
+image: preview.png
 slides-hub:
   slug: icots12
   video: https://www.youtube.com/watch?v=MjKm0pW9uSU
